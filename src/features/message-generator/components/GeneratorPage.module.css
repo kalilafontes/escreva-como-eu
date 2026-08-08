@@ -1,0 +1,197 @@
+.generatorPage {
+  width: min(100%, 1380px);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 4vw, 4.5rem);
+}
+
+.generatorLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+  gap: clamp(2.5rem, 4vw, 5rem);
+  align-items: start;
+}
+
+.formColumn {
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.resultsRegion {
+  position: sticky;
+  top: 2.25rem;
+  min-width: 0;
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.resultsScroll {
+  min-width: 0;
+}
+
+.drawerHeader,
+.mobileTrigger {
+  display: flex;
+}
+
+.drawerBackdrop {
+  display: block;
+}
+
+@media (min-width: 1181px) {
+  .drawerHeader,
+  .mobileTrigger,
+  .drawerBackdrop {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .generatorPage {
+    padding-bottom: 7rem;
+  }
+
+  .generatorLayout {
+    display: block;
+  }
+
+  .formColumn {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .resultsRegion {
+    position: fixed;
+    z-index: 60;
+    inset: auto 0 0;
+    max-height: min(84dvh, 52rem);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--surface);
+    box-shadow: 0 -22px 70px rgb(25 20 40 / 20%);
+    pointer-events: none;
+    transform: translateY(calc(100% + 2rem));
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .resultsRegionOpen {
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .resultsScroll {
+    max-height: calc(min(84dvh, 52rem) - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4rem;
+    padding: 0.75rem 1rem 0.625rem 1.25rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .drawerHeader > div {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .drawerHeader > div > span {
+    color: var(--accent);
+  }
+
+  .drawerHeader strong {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+  }
+
+  .closeButton {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 1.35rem;
+    cursor: pointer;
+  }
+
+  .drawerBackdrop {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgb(17 14 24 / 38%);
+    backdrop-filter: blur(2px);
+  }
+
+  .mobileTrigger {
+    position: fixed;
+    z-index: 40;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 30%, transparent);
+    font-size: 0.875rem;
+    font-weight: 680;
+    cursor: pointer;
+  }
+
+  .triggerIcon {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .generatorPage {
+    padding: 2rem clamp(1.25rem, 4vw, 3rem) 7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .generatorPage {
+    padding: 1.5rem 1rem 7rem;
+  }
+
+  .mobileTrigger {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .resultsRegion {
+    max-height: 88dvh;
+  }
+
+  .resultsScroll {
+    max-height: calc(88dvh - 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resultsRegion {
+    transition: none;
+  }
+}

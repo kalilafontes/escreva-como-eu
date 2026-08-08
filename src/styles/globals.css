@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Avenir Next", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --canvas: #f6f5f8;
+  --surface: #faf9fb;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f1eff5;
+  --surface-hover: #e9e6ef;
+  --text-primary: #211f27;
+  --text-secondary: #625e6c;
+  --text-muted: #837e8d;
+  --text-faint: #aaa5b1;
+  --border: #e4e1e8;
+  --border-soft: #ece9ef;
+  --border-strong: #cbc6d2;
+  --accent: #6d5ce7;
+  --accent-hover: #5f4ed6;
+  --accent-strong: #5544c2;
+  --accent-soft: #eeebff;
+  --accent-contrast: #ffffff;
+  --danger: #c6415b;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 1px 2px rgb(30 24 45 / 4%), 0 8px 24px rgb(30 24 45 / 4%);
+  --shadow-lg: 0 24px 70px rgb(25 20 40 / 12%);
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #131217;
+  --surface: #17161c;
+  --surface-elevated: #1e1d24;
+  --surface-subtle: #25232c;
+  --surface-hover: #2c2935;
+  --text-primary: #f4f1f7;
+  --text-secondary: #bbb5c3;
+  --text-muted: #938c9d;
+  --text-faint: #6e6876;
+  --border: #302d37;
+  --border-soft: #27252d;
+  --border-strong: #494451;
+  --accent: #8b7cf4;
+  --accent-hover: #9a8df8;
+  --accent-strong: #b5aaff;
+  --accent-soft: #2a2547;
+  --accent-contrast: #17131f;
+  --danger: #f07b91;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 18%), 0 8px 24px rgb(0 0 0 / 12%);
+  --shadow-lg: 0 24px 70px rgb(0 0 0 / 35%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  background: var(--canvas);
+  color: var(--text-primary);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button,
+a,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
